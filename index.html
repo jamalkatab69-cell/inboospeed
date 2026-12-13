@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<title>Floating Ball</title>
+
+
+<meta name="theme-color" content="#2fb1ff">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ui-polish.css">
+<link rel="stylesheet" href="css/sky-skin.css">
+<link rel="stylesheet" href="css/loading.css">
+</head>
+<body>
+<div id="boot"><div>LOADING</div><div id="bootBarW"><div id="bootBar"></div></div><div id="bootTxt" style="font-size:16px;opacity:.8">0%</div></div>
+<canvas id="c"></canvas>
+<div id="lvl">LEVEL 1</div>
+<div id="hud"><div><div class="scw"><b id="score">0</b><div id="eff"></div></div><small>meter</small><div class="chud"><img data-candy class="candy-ico" alt=""><span id="candyN">0</span></div></div></div>
+<div id="toast"></div>
+<div id="shop" role="dialog" aria-label="shop">
+  <div id="shopTop"><div id="awn"></div><div id="shopTitle"><span class="sico"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" fill="#ffd21f" stroke="#0a3f8f" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="#0a3f8f" stroke-width="1.8" stroke-linecap="round"/></svg></span><span data-i="shop"></span></div><button id="shopClose" aria-label="close">✕</button></div>
+  <div id="shopBar"><div id="shopBal"><img data-candy class="candy-ico" alt=""><b id="shopBalN">0</b></div><div id="shopMsg"></div></div>
+  <div id="shopGrid"></div>
+  <img data-candy class="cdec l" alt=""><img data-candy class="cdec r" alt="">
+</div>
+<div id="pausebox"><div class="pcard"><h2 data-i="paused"></h2><div class="pbtns"><button id="pResume" aria-label="resume">▶</button><button id="pSet" aria-label="settings">⚙</button></div></div></div>
+<div id="settings"><div id="sbox">
+  <div id="rec"><span>♛ <b id="recm">0.0</b> meter</span></div>
+  <h2 data-i="settings"></h2>
+  <div class="grp" data-i="sound"></div>
+  <div class="row"><span data-i="music"></span><button class="sw" id="swMusic" role="switch" aria-checked="true"></button></div>
+  <div class="row"><span data-i="sfx"></span><button class="sw" id="swSfx" role="switch" aria-checked="true"></button></div>
+  <div class="row"><span data-i="vib"></span><button class="sw" id="swVib" role="switch" aria-checked="true"></button></div>
+  <div class="grp" data-i="controls"></div>
+  <div class="row col"><span data-i="sens"></span><input type="range" id="rgSens" min="0.7" max="2.2" step="0.05"></div>
+  <div class="row" style="display:none"><span data-i="zoom"></span><button class="sw" id="swZoom" role="switch" aria-checked="true"></button></div>
+  <div class="grp" data-i="trail"></div>
+  <div class="row"><span data-i="t_star"></span><button class="sw" id="swStar" role="switch" aria-checked="false"></button></div>
+  <div class="grp" data-i="privacy"></div>
+  <p id="privTxt" data-i="privText"></p>
+  <button class="wide" id="btnPolicy" data-i="policy" hidden></button>
+  <button class="wide danger" id="btnReset" data-i="reset"></button>
+  <button id="close" aria-label="close">✓</button>
+</div></div>
+<div id="cd"></div>
+<div id="panel"><h1 id="ttl"></h1><p id="sub"></p><div id="menu"><button id="mSet">⚙️<small>Settings</small></button><button id="mShop"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z" fill="#ffd21f" stroke="#0a3f8f" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="#0a3f8f" stroke-width="1.8" stroke-linecap="round"/></svg><small>Shop</small></button><button id="mPlay">▶<small>PLAY</small></button><button id="mLb">🏆<small>Top</small></button><button id="mAd" aria-label="Watch an ad for 1K candy">📺<small>AD +1K</small></button></div></div><div id="ov"></div><div id="oMsg"></div>
+<button id="lbBtn" aria-label="leaderboard">🏆</button>
+<div id="lb"><div id="lbBox">
+  <div id="lbHead"><h2>🏆 Leaderboard</h2><button id="lbX" aria-label="close">✕</button></div>
+  <div id="lbAcc"></div>
+  <ul id="lbMine" hidden></ul>
+  <ul id="lbList"></ul>
+  <div id="lbEmpty" hidden></div>
+  <button id="lbRefresh">↻ Refresh</button>
+</div></div>
+
+<canvas id="fx"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/01-config-canvas.js"></script>
+<script src="js/02-i18n-audio-haptics.js"></script>
+<script src="js/03-state-colors-biomes.js"></script>
+<script src="js/04-shapes-collision-spinners.js"></script>
+<script src="js/05-obstacle-sections.js"></script>
+<script src="js/06-powerups-crushers-bouncers.js"></script>
+<script src="js/07-feature-drawing.js"></script>
+<script src="js/08-input-pause-settings-death.js"></script>
+<script src="js/09-update.js"></script>
+<script src="js/10-rendering.js"></script>
+<script src="js/11-skins-textures.js"></script>
+<script src="js/12-skins-extra.js"></script>
+<script src="js/13-worm-render.js"></script>
+<script src="js/14-candy-shop.js"></script>
+<script src="js/15-perspective-camera.js"></script>
+<script src="js/16-fx-main-loop.js"></script>
+<script src="js/17-loading-screen.js"></script>
+<script src="js/18-menu-ads.js"></script>
+<script src="js/19-supabase-leaderboard.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>

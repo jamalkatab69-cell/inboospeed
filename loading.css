@@ -1,0 +1,2 @@
+/* loading.css — شاشة التحميل */
+#boot{position:fixed;inset:0;z-index:999;background:#101820;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;font:700 22px system-ui,sans-serif;transition:opacity .35s}#boot.off{opacity:0;pointer-events:none}#bootBarW{width:min(280px,70vw);height:10px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}#bootBar{height:100%;width:0;background:#4DFFBE;transition:width .15s}

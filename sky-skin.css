@@ -1,0 +1,53 @@
+/* sky-skin.css — سطح السماء والألوان */
+:root{--ink:#0b3a66;--sky:#1aa3f0;--gemA:#e11cff;--gemB:#a600d6}
+html,body{background:#2fb1ff}
+body,button,input,select{font-family:"Lilita One","Baloo 2","Arial Rounded MT Bold",system-ui,"Noto Sans Arabic",sans-serif}
+#lvl,#hud b,#panel h1,#toast,#cd,#oMsg,#rec{font-weight:400;letter-spacing:.5px;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.18)}
+#eff{font-weight:400;-webkit-text-stroke:4px #000;paint-order:stroke fill;font-size:17px;text-shadow:none}
+#lvl{position:fixed;top:max(12px,env(safe-area-inset-top));left:0;right:0;text-align:center;font-size:40px;line-height:1;color:#fff;pointer-events:none;z-index:3}
+#hud{top:calc(max(12px,env(safe-area-inset-top)) + 50px)}
+#hud>div:first-child{width:100%;text-align:center}
+#hud b{font-size:54px;color:#fff}
+#hud small{font-size:18px;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:none;font-weight:400}
+.chud{position:fixed;top:max(14px,env(safe-area-inset-top));right:16px;margin:0;display:flex;flex-direction:row-reverse;align-items:center;gap:0;padding:3px 20px 3px 22px;border-radius:99px;background:linear-gradient(var(--gemA),var(--gemB));font-size:22px;color:#fff;-webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:none;z-index:3}
+.chud .candy-ico{width:40px;height:40px;margin:-9px -26px -9px 6px}
+#panel{background:linear-gradient(rgba(10,110,200,.28),rgba(255,255,255,.18))}
+#panel h1{font-size:48px;color:#fff}
+#panel p{color:#fff;font-size:18px;-webkit-text-stroke:4px #0b3a66;paint-order:stroke fill}
+#ttl .n,#ttl .M{filter:none}
+#rec{color:#ffd34d;font-size:22px}
+#menu button,#menu #mShop,#menu #mAd,#menu #mPlay,.btn,#lbRefresh,#lbAcc button:not(.g),#shopClose,#pausebox .pbtns button{background:linear-gradient(#8fe9ff,#1aa3f0 55%,#0a74d1);border:3px solid #fff;color:#fff;box-shadow:0 5px 0 #0a4f96,0 9px 14px rgba(0,50,110,.3);-webkit-text-stroke:4px #0a4f96;paint-order:stroke fill;text-shadow:none;font-weight:400}
+#menu #mPlay{background:linear-gradient(#ffe36b,#ff9a14 60%,#f07000);box-shadow:0 6px 0 #a24a00,0 10px 16px rgba(120,50,0,.35);-webkit-text-stroke:5px #a24a00}
+#menu small{-webkit-text-stroke:3px #0a4f96}
+#shopClose,#lbX{background:linear-gradient(#ff8a8a,#e0243a);border:3px solid #fff;color:#fff;box-shadow:0 4px 0 #8c0f20}
+#settings,#pausebox,#lb,#ov{background:rgba(8,80,150,.55)}
+#sbox,.pcard,#lbBox,.card2{background:linear-gradient(#c9f2ff,#fff);color:var(--ink);border:4px solid #fff;box-shadow:0 0 0 3px var(--sky),0 14px 30px rgba(0,50,110,.4)}
+.row{border-bottom-color:rgba(11,58,102,.14)}
+.sw{background:#b9d3e4}
+.sw[aria-checked=true]{background:#2fd45a}
+.wide{color:var(--ink);border-color:#9fd8f5}
+.wide.danger{color:#e0243a;border-color:#e0243a}
+input[type=range]{accent-color:var(--sky)}
+#close{color:var(--sky);border-color:var(--sky)}
+#lbAcc{background:rgba(26,163,240,.1)}
+#lbAcc input,#lbAcc select{background:#fff;color:var(--ink);border-color:#9fd8f5}
+#lbList li{border-bottom-color:rgba(11,58,102,.12)}
+:is(#lbList,#lbMine) li.me{background:rgba(26,163,240,.18)}
+:is(#lbList,#lbMine) .sc{color:#d400ff}
+#lbMine{border-color:var(--sky)}
+#shop{background:linear-gradient(#2fb1ff,#bdefff 70%,#fff);color:var(--ink)}
+#shopTitle{text-shadow:none;font-style:normal;font-weight:400}
+#shopBal{background:linear-gradient(var(--gemA),var(--gemB));border:3px solid #fff;color:#fff;font-weight:400;-webkit-text-stroke:4px #000;paint-order:stroke fill}
+.card{background:linear-gradient(#f4fdff,#bdeeff);border:3px solid #fff;box-shadow:0 5px 0 rgba(10,90,160,.35)}
+.card .pr{background:linear-gradient(var(--gemA),var(--gemB));border-color:#fff;color:#fff;font-weight:400;-webkit-text-stroke:3px #000;paint-order:stroke fill}
+.card.eq{border-color:#2fd45a;box-shadow:0 0 0 2px #2fd45a,0 5px 0 rgba(10,90,160,.35)}
+#shopTitle{background:linear-gradient(#3db2ff,#1566d6);border:3px solid #fff;color:#ffd21f;-webkit-text-stroke:5px #0a3f8f;paint-order:stroke fill;box-shadow:0 4px 0 #0a3f8f;gap:8px}
+#shopTitle .sico{display:grid;place-items:center}
+#awn{background:repeating-linear-gradient(90deg,#1a74e0 0 24px,#ffd21f 24px 48px)}
+#awn::after{background:radial-gradient(circle at 12px 0,#1a74e0 11.5px,transparent 12px),radial-gradient(circle at 36px 0,#ffd21f 11.5px,transparent 12px);background-size:48px 12px;background-repeat:repeat-x}
+#menu #mShop{background:linear-gradient(#3db2ff,#1566d6 60%,#0a3f8f);-webkit-text-stroke:4px #0a3f8f}
+#menu #mShop svg{display:block;margin:0 auto 2px}
+/* القدرات الفعّالة بجانب رقم المسافة */
+.scw{position:relative;display:inline-block}
+#eff{position:absolute;top:50%;inset-inline:auto;inset-inline-start:100%;transform:translateY(-50%);margin-inline-start:12px;text-align:start;white-space:nowrap;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+#eff span{margin:0 !important}
